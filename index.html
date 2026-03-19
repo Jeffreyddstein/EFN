@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVANT-GARDE | FASHION HOUSE</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Vanilla JS Custom Cursor -->
+  <div id="cursor" class="cursor"></div>
+  
+  <!-- Image Trail Container -->
+  <div id="image-trail-container"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand magnetic">A/G</div>
+    <div class="nav-links">
+      <a href="#manifesto" class="magnetic">MANIFESTO</a>
+      <a href="#archive" class="magnetic">COLLECTIONS</a>
+      <a href="#contact" class="magnetic">INQUIRIES</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1 class="glitch" data-text="DARK MATTER">DARK<br/>MATTER</h1>
+      <p class="hero-sub">BRUTALIST SILHOUETTES / AUTUMN-WINTER 2026</p>
+      <div class="hero-tech">PARIS / TOKYO / MILAN / LONDON</div>
+    </div>
+  </header>
+
+  <!-- Manifesto / About -->
+  <section id="manifesto" class="section">
+    <h2 class="section-title reveal">01. MANIFESTO</h2>
+    <div class="manifesto-grid">
+      <div class="manifesto-text reveal">
+        <p>We engineer architectural garments. Rejecting the sterile, embracing the visceral.</p>
+        <p>Clothing is not merely fabric; it is brutal poetry written on the human form.</p>
+        <p>Specializing in draped silhouettes, heavy leathers, and stark minimalism for the modern dystopia.</p>
+      </div>
+      <div class="image-container reveal js-tilt">
+        <!-- Real Unsplash fashion photo -->
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=1000" alt="Avant-garde fashion" class="image-placeholder" id="hero-img" crossorigin="anonymous" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookbook / Collections Section -->
+  <section id="archive" class="section">
+    <h2 class="section-title reveal">02. ARCHIVE / FW26</h2>
+    
+    <!-- React Mount Point -->
+    <div id="react-root" class="reveal"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="marquee">
+      <div class="marquee-content">
+        AVAILABLE IN SELECT BOUTIQUES WORLDWIDE // AVAILABLE IN SELECT BOUTIQUES WORLDWIDE // AVAILABLE IN SELECT BOUTIQUES WORLDWIDE // 
+      </div>
+      <div class="marquee-content">
+        AVAILABLE IN SELECT BOUTIQUES WORLDWIDE // AVAILABLE IN SELECT BOUTIQUES WORLDWIDE // AVAILABLE IN SELECT BOUTIQUES WORLDWIDE // 
+      </div>
+    </div>
+    
+    <div class="footer-wrap reveal">
+      <h2>SALES &amp; SHOWROOM</h2>
+      <a href="mailto:showroom@example.com" class="brutal-btn magnetic">EMAIL SHOWROOM</a>
+      <p class="footer-credits">© 2026 AVANT-GARDE FASHION HOUSE / ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <!-- Vanilla JS Interactions -->
+  <script src="app.js"></script>
+
+  <!-- React via CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  
+  <!-- Babel with TypeScript preset -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <!-- Inline React (JSX) -->
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect } = React;
+
+    const garments = [
+      {
+        id: 'g1',
+        title: 'DRAPED TUNIC',
+        category: 'TOPS',
+        description: 'Asymmetric oversized tunic crafted from heavy cotton jersey. Elongated silhouette with dropped shoulders and raw hems.',
+        materials: ['Heavy Cotton', 'Elastane'],
+        year: 2026,
+        price: '€640',
+        image: 'https://images.unsplash.com/photo-1549298240-0d8e60513026?auto=format&fit=crop&q=80&w=800'
+      },
+      {
+        id: 'g2',
+        title: 'BRUTALIST BOOT',
+        category: 'FOOTWEAR',
+        description: 'Exaggerated platform boot featuring a geometric brutalist sole, calf leather upper, and side zip closure.',
+        materials: ['Calf Leather', 'Rubber'],
+        year: 2026,
+        price: '€1,250',
+        image: 'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=800'
+      },
+      {
+        id: 'g3',
+        title: 'ARCHITECTURAL COAT',
+        category: 'OUTERWEAR',
+        description: 'Floor-length structured coat with rigid shoulders, a concealed placket, and exaggerated lapels.',
+        materials: ['Virgin Wool', 'Cupro Lining'],
+        year: 2025,
+        price: '€2,800',
+        image: 'https://images.unsplash.com/photo-1512413349830-ec6f3ab71e46?auto=format&fit=crop&q=80&w=800'
+      },
+      {
+        id: 'g4',
+        title: 'LEATHER HARNESS',
+        category: 'ACCESSORIES',
+        description: 'Industrial-inspired chest harness with matte blackened hardware and adjustable straps.',
+        materials: ['Full Grain Leather', 'Brass'],
+        year: 2026,
+        price: '€480',
+        image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=800'
+      }
+    ];
+
+    // Modal Component
+    const GarmentModal = ({ garment, onClose }) => {
+      // Close on escape key
+      useEffect(() => {
+        const handleKeyDown = (e) => {
+          if (e.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+      }, [onClose]);
+
+      return (
+        <div className="modal-overlay" onClick={onClose}>
+          <div className="modal-content" onClick={e => e.stopPropagation()}>
+            <button className="modal-close" onClick={onClose} onMouseEnter={() => document.getElementById('cursor')?.classList.add('hover')} onMouseLeave={() => document.getElementById('cursor')?.classList.remove('hover')}>
+              ✕ CLOSE
+            </button>
+            
+            <div className="modal-grid">
+              <div className="modal-image" style={{ backgroundImage: `url(${garment.image})` }} />
+              
+              <div className="modal-info">
+                <span className="modal-category">{garment.category} // FW{garment.year.toString().slice(-2)}</span>
+                <h2 className="modal-title">{garment.title}</h2>
+                <p className="modal-price">{garment.price}</p>
+                
+                <p className="modal-desc">{garment.description}</p>
+                
+                <div className="modal-materials">
+                  <strong>MATERIALS:</strong> {garment.materials.join(' / ')}
+                </div>
+
+                <div className="modal-actions">
+                  <button className="brutal-btn modal-btn" onMouseEnter={() => document.getElementById('cursor')?.classList.add('hover')} onMouseLeave={() => document.getElementById('cursor')?.classList.remove('hover')}>
+                    REQUEST PIECE
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const GarmentCard = ({ garment, onClick }) => {
+      const handleEnter = () => document.getElementById('cursor')?.classList.add('hover');
+      const handleLeave = () => document.getElementById('cursor')?.classList.remove('hover');
+
+      return (
+        <div 
+          className="project-card"
+          onMouseEnter={handleEnter}
+          onMouseLeave={handleLeave}
+          onClick={() => onClick(garment)}
+        >
+          <div className="project-bg" style={{ backgroundImage: `url(${garment.image})` }} />
+          <div className="project-overlay" />
+
+          <div className="project-content">
+            <div className="project-header">
+              <h3 className="project-title">{garment.title}</h3>
+              <span className="project-year">FW{garment.year.toString().slice(-2)}</span>
+            </div>
+            <p className="project-cat">{garment.category}</p>
+            <div className="project-details">
+              <p className="project-desc">{garment.description}</p>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    const CollectionArchive = () => {
+      const [filter, setFilter] = useState('ALL');
+      const [activeGarments, setActiveGarments] = useState(garments);
+      const [selectedGarment, setSelectedGarment] = useState(null);
+
+      useEffect(() => {
+        if (filter === 'ALL') {
+          setActiveGarments(garments);
+        } else {
+          setActiveGarments(garments.filter(g => g.category === filter));
+        }
+      }, [filter]);
+
+      const filters = ['ALL', 'TOPS', 'OUTERWEAR', 'FOOTWEAR', 'ACCESSORIES'];
+
+      const handleEnter = () => document.getElementById('cursor')?.classList.add('hover');
+      const handleLeave = () => document.getElementById('cursor')?.classList.remove('hover');
+
+      // Re-initialize vanilla JS magnetic buttons when filter changes
+      useEffect(() => {
+        if (window.initMagneticButtons) window.initMagneticButtons();
+      }, [filter]);
+
+      // Lock body scroll when modal open
+      useEffect(() => {
+        if (selectedGarment) document.body.style.overflow = 'hidden';
+        else document.body.style.overflow = 'auto';
+      }, [selectedGarment]);
+
+      return (
+        <div className="react-portfolio">
+          <div className="filter-nav">
+            {filters.map(f => (
+              <button 
+                key={f}
+                className={`filter-btn magnetic ${filter === f ? 'active' : ''}`}
+                onClick={() => setFilter(f)}
+                onMouseEnter={handleEnter}
+                onMouseLeave={handleLeave}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+          
+          <div className="project-grid">
+            {activeGarments.map(g => (
+              <GarmentCard key={g.id} garment={g} onClick={setSelectedGarment} />
+            ))}
+          </div>
+
+          {selectedGarment && (
+            <GarmentModal garment={selectedGarment} onClose={() => setSelectedGarment(null)} />
+          )}
+        </div>
+      );
+    };
+
+    const rootElement = document.getElementById('react-root');
+    if (rootElement) {
+      const root = ReactDOM.createRoot(rootElement);
+      root.render(<CollectionArchive />);
+    }
+  </script>
+</body>
+</html>
